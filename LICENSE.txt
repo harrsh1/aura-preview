@@ -1,0 +1,6 @@
+Copyright 2026 harrsh1. All rights reserved in original Aura code and assets.
+
+No open-source license is granted for original Aura material. The public
+staging deployment is made available for personal evaluation. Third-party
+software, models, and fonts remain subject to their respective licenses;
+this notice does not limit rights granted by those licenses.

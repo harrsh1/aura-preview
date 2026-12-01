@@ -1,0 +1,11 @@
+Aura browser transcription
+
+vosk-0.0.8.js: vosk-browser 0.0.8 (Ciaran O'Reilly), including the Vosk WebAssembly worker;
+Apache License 2.0. Upstream: https://github.com/ccoreilly/vosk-browser
+Distributed npm file SHA-256: 29504515526e974f4cb053cf08811c4de5fb2a74007c0a5a957db50eaa8d5d0c.
+
+en-us-0.15.tar.gz: Vosk small US English 0.15, Alpha Cephei, Apache License 2.0.
+Original: https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip
+Original ZIP SHA-256: 30f26242c4eb449f948e42cb302dd7a686cb29a3423a8367f99ff41780942498.
+Repacked as USTAR + gzip under model/; original model data and README unmodified.
+See LICENSE-vosk-browser.txt for the Apache license. Both assets are loaded on request.
