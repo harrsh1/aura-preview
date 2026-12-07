@@ -178,14 +178,23 @@
       case 'resume':await start(s,false);return true;
       case 'stop':await finalize(s,'Saved');return true;
       case 'retrySave':if(s.unsaved)await persistClip(s);return true;
-      case 'state':return {state:s.state,elapsed:elapsed(s),model:!!s.model?.ready};
+      case 'state':return {state:s.state,elapsed:elapsed(s),model:!!s.model?.ready,session:s.session||null};
       case 'list':return Array.from(s.meta.values()).sort((a,b)=>a.start-b.start||a.sequence-b.sequence);
       case 'installModel':await install(s);return true;
       case 'transcribe':return transcribe(s,args.clip);
+      case 'readCloudClip':{
+        if(args.consent!==true||s.rec||s.finishing||s.state==='Paused')fail('Finish recording and approve cloud processing first.');
+        const m=s.meta.get(args.clip);if(!m)fail('Unknown clip');
+        const bytes=new Uint8Array(await open(s,m.clip+':audio'));assertActive(s);
+        if(bytes.length>6*1024*1024)fail('Clip exceeds the cloud upload limit.');
+        let binary='';for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192));
+        return {mime:m.mime,data:btoa(binary)};
+      }
       case 'play':{
         stopPlaying(s);const m=s.meta.get(args.clip);if(!m)fail('Unknown clip');
         const bytes=await open(s,args.clip+':audio');assertActive(s);if(document.hidden)fail('Open this tab to listen');
         s.playUrl=URL.createObjectURL(new Blob([bytes],{type:m.mime}));s.player=new Audio(s.playUrl);
+        if(Number.isFinite(args.at))s.player.currentTime=Math.max(0,Math.min(m.duration-1,args.at-m.offset))/1000;
         s.player.onended=()=>stopPlaying(s);await s.player.play();return true;
       }
       case 'stopPlayback':stopPlaying(s);return true;
